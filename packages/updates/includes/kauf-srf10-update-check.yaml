@@ -1,0 +1,21 @@
+# Update check for the srf10 binary update files, same as the bulbs.
+# ESP8266 only (kauf_esp8266_update).
+# {flash} is filled in on the device from the chip's real size (1m/4m), not the running build.
+
+substitutions:
+  sub_update_source: http://kaufha.com/kauf-manifests/srf10/manifest.json
+  sub_update_release_url: https://github.com/KaufHA/kauf-rgb-switch/releases/latest
+  sub_update_firmware_url: https://github.com/KaufHA/kauf-rgb-switch/releases/latest/download/kauf-srf10-v{version}-update-{flash}.bin.gz
+
+
+http_request:
+  esp8266_disable_ssl_support: true
+
+
+update:
+  - platform: kauf_esp8266_update
+    name: Firmware Update
+    source: $sub_update_source
+    release_url: $sub_update_release_url
+    firmware_url: $sub_update_firmware_url
+    update_interval: 7d

@@ -5,8 +5,6 @@ packages:
 
 
 substitutions:
-  sub_4m: "true"
-
   # GPIO pin assignments (same as 1m hardware)
   sub_button_pin: GPIO13
   sub_relay_pin:  GPIO15
@@ -34,7 +32,11 @@ esphome:
         # set default values for template sensors, otherwise they are unknown.
       - binary_sensor.template.publish:
           id: sensor_4m
-          state: $sub_4m
+          # real chip size from the flash ID, same test as common's esp8266::flash_is_4m(); written out
+          # here because stock builds use upstream ESPHome, which doesn't have that function
+          state: !lambda |-
+            const uint8_t capacity = (ESP.getFlashChipId() >> 16) & 0xFF;
+            return capacity >= 0x16 && capacity <= 0x18;  // 4, 8 or 16 MiB; a misread counts as not 4m
 
 
 binary_sensor:
