@@ -37,8 +37,6 @@ wifi:
   ap:
     ap_timeout: $wifi_ap_timeout
 
-  min_auth_mode: WPA2
-
 
 # https://esphome.io/components/captive_portal.html
 captive_portal:
